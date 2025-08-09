@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Traduction Langage → Script KRNL</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2em;
+      background: #f0f0f0;
+    }
+    textarea, input, button {
+      font-size: 1em;
+      padding: 0.5em;
+    }
+    textarea {
+      width: 100%;
+      height: 80px;
+    }
+    #result {
+      margin-top: 1em;
+      background: #222;
+      color: #0f0;
+      padding: 1em;
+      white-space: pre-wrap;
+      border-radius: 5px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Traduction Langage naturel → Script KRNL</h1>
+
+<textarea id="inputText" placeholder="Écris ta phrase ici..."></textarea><br />
+<button onclick="translate()">Traduire en script</button>
+
+<div id="result"></div>
+
+<script>
+  // Mini dictionnaire de traduction phrase → script Lua KRNL
+  const translations = {
+    "faire sauter le joueur": `
+-- Script KRNL pour faire sauter le joueur
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+humanoid.Jump = true
+`,
+    "changer couleur du joueur": `
+-- Script KRNL pour changer la couleur du joueur en rouge
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+for _, part in pairs(character:GetChildren()) do
+  if part:IsA("BasePart") then
+    part.BrickColor = BrickColor.new("Bright red")
+  end
+end
+`,
+    "donner épée": `
+-- Script KRNL pour donner une épée au joueur
+local player = game.Players.LocalPlayer
+local backpack = player:WaitForChild("Backpack")
+local sword = game.ReplicatedStorage:FindFirstChild("Sword")
+if sword then
+  sword:Clone().Parent = backpack
+end
+`
+  };
+
+  function translate() {
+    const input = document.getElementById('inputText').value.trim().toLowerCase();
+    const resultDiv = document.getElementById('result');
+    
+    if (translations[input]) {
+      resultDiv.textContent = translations[input];
+    } else {
+      resultDiv.textContent = "-- Aucun script disponible pour cette phrase.";
+    }
+  }
+</script>
+
+</body>
+</html>
